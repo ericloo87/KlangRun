@@ -7,6 +7,9 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     base: './',
+    build: {
+      target: ['es2020', 'chrome87', 'safari14', 'firefox78', 'edge88'],
+    },
     plugins: [
       react(),
       tailwindcss(),
@@ -32,6 +35,7 @@ export default defineConfig(() => {
             const docsDir = path.resolve(__dirname, 'docs');
             fs.rmSync(docsDir, {recursive: true, force: true});
             fs.cpSync(distDir, docsDir, {recursive: true, force: true});
+            fs.rmSync(path.join(docsDir, 'src'), {recursive: true, force: true});
           }
         },
       },

@@ -227,7 +227,7 @@ export default function App() {
   const isTitle = hud.screen === 'TITLE_MENU';
 
   return (
-    <div className="relative h-dvh w-screen overflow-hidden bg-stone-950 text-stone-100 select-none">
+    <div className="relative h-full w-full overflow-hidden bg-stone-950 text-stone-100 select-none">
       {/* Active Play & Persistent Canvas Stage */}
       <div
         className={`flex h-full w-full flex-col touch-none lg:grid lg:grid-cols-[280px_minmax(0,1fr)_280px] ${
