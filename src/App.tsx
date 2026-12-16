@@ -227,10 +227,10 @@ export default function App() {
   const isTitle = hud.screen === 'TITLE_MENU';
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-stone-950 text-stone-100 select-none">
+    <div className="relative h-dvh w-screen overflow-hidden bg-stone-950 text-stone-100 select-none">
       {/* Active Play & Persistent Canvas Stage */}
       <div
-        className={`flex h-full w-full flex-col lg:grid lg:grid-cols-[280px_minmax(0,1fr)_280px] ${
+        className={`flex h-full w-full flex-col touch-none lg:grid lg:grid-cols-[280px_minmax(0,1fr)_280px] ${
           isTitle ? 'pointer-events-none opacity-0' : 'opacity-100'
         }`}
       >
@@ -421,11 +421,13 @@ export default function App() {
         </aside>
 
         {/* Center Game Canvas Viewport */}
-        <main className="relative flex min-h-0 flex-1 items-center justify-center bg-stone-950 p-1.5 sm:p-3">
-          <div className="relative flex h-full max-h-full items-center justify-center">
+        <main className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center bg-stone-950 p-1.5 sm:p-3">
+          <div className="relative flex h-full w-full min-h-0 min-w-0 items-center justify-center">
             <canvas
               ref={canvasRef}
-              className="aspect-[760/900] h-full max-h-full w-auto max-w-full rounded-lg border border-stone-800 shadow-2xl"
+              width={760}
+              height={900}
+              className="game-canvas-fit block rounded-lg border border-stone-800 shadow-2xl"
             />
 
             {/* Brief Zone Transition Banner (top of road, non-blocking) */}
@@ -552,27 +554,35 @@ export default function App() {
         </aside>
 
         {/* Mobile/Tablet Touch Controls Footer */}
-        <div className="flex items-center justify-between gap-4 border-t border-stone-800 bg-stone-900/95 px-4 py-2.5 lg:hidden">
+        <div className="flex items-center justify-between gap-4 border-t border-stone-800 bg-stone-900/95 px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] touch-none lg:hidden">
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onPointerDown={() => setTouchInput('left', true)}
+              onContextMenu={(e) => e.preventDefault()}
+              onPointerDown={(e) => {
+                e.preventDefault();
+                setTouchInput('left', true);
+              }}
               onPointerUp={() => setTouchInput('left', false)}
               onPointerLeave={() => setTouchInput('left', false)}
               onPointerCancel={() => setTouchInput('left', false)}
               aria-label="Steer left"
-              className="flex h-12 w-14 items-center justify-center rounded-lg border border-stone-700 bg-stone-800 text-stone-100 active:bg-amber-500 active:text-stone-950"
+              className="flex h-12 w-14 items-center justify-center rounded-lg border border-stone-700 bg-stone-800 text-stone-100 touch-none active:bg-amber-500 active:text-stone-950"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
             <button
               type="button"
-              onPointerDown={() => setTouchInput('right', true)}
+              onContextMenu={(e) => e.preventDefault()}
+              onPointerDown={(e) => {
+                e.preventDefault();
+                setTouchInput('right', true);
+              }}
               onPointerUp={() => setTouchInput('right', false)}
               onPointerLeave={() => setTouchInput('right', false)}
               onPointerCancel={() => setTouchInput('right', false)}
               aria-label="Steer right"
-              className="flex h-12 w-14 items-center justify-center rounded-lg border border-stone-700 bg-stone-800 text-stone-100 active:bg-amber-500 active:text-stone-950"
+              className="flex h-12 w-14 items-center justify-center rounded-lg border border-stone-700 bg-stone-800 text-stone-100 touch-none active:bg-amber-500 active:text-stone-950"
             >
               <ArrowRight className="h-5 w-5" />
             </button>
@@ -580,23 +590,31 @@ export default function App() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onPointerDown={() => setTouchInput('down', true)}
+              onContextMenu={(e) => e.preventDefault()}
+              onPointerDown={(e) => {
+                e.preventDefault();
+                setTouchInput('down', true);
+              }}
               onPointerUp={() => setTouchInput('down', false)}
               onPointerLeave={() => setTouchInput('down', false)}
               onPointerCancel={() => setTouchInput('down', false)}
               aria-label="Brake"
-              className="flex h-12 w-14 items-center justify-center rounded-lg border border-stone-700 bg-stone-800 text-red-400 active:bg-red-500 active:text-white"
+              className="flex h-12 w-14 items-center justify-center rounded-lg border border-stone-700 bg-stone-800 text-red-400 touch-none active:bg-red-500 active:text-white"
             >
               <ArrowDown className="h-5 w-5" />
             </button>
             <button
               type="button"
-              onPointerDown={() => setTouchInput('up', true)}
+              onContextMenu={(e) => e.preventDefault()}
+              onPointerDown={(e) => {
+                e.preventDefault();
+                setTouchInput('up', true);
+              }}
               onPointerUp={() => setTouchInput('up', false)}
               onPointerLeave={() => setTouchInput('up', false)}
               onPointerCancel={() => setTouchInput('up', false)}
               aria-label="Accelerate"
-              className="flex h-12 w-14 items-center justify-center rounded-lg border border-amber-500/60 bg-amber-500 text-stone-950 active:bg-amber-400"
+              className="flex h-12 w-14 items-center justify-center rounded-lg border border-amber-500/60 bg-amber-500 text-stone-950 touch-none active:bg-amber-400"
             >
               <ArrowUp className="h-5 w-5" />
             </button>

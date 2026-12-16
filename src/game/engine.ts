@@ -240,9 +240,9 @@ export class KlangRunEngine {
   }
 
   public resizeCanvas(): void {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.canvas.width = CANVAS_WIDTH * dpr;
-    this.canvas.height = CANVAS_HEIGHT * dpr;
+    const dpr = Math.max(1.5, Math.min(window.devicePixelRatio || 1, 2));
+    this.canvas.width = Math.round(CANVAS_WIDTH * dpr);
+    this.canvas.height = Math.round(CANVAS_HEIGHT * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
