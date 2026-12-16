@@ -1,0 +1,6 @@
+{
+  "name": "Klang Run: Bukit Raja to Port Klang",
+  "description": "An arcade motorcycle obstacle-avoidance street game set from Bukit Raja, Klang to Port Klang featuring potholes, road debris, reckless lane-cutters, speeding delivery riders, and hand-raising jaywalkers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
