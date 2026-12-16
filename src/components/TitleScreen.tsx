@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Play, Volume2, VolumeX } from 'lucide-react';
 import { BEST_TIME_STORAGE_KEY, ROUTE_ZONES, TOTAL_ROUTE_KM } from '../game/constants';
+import heroCoverImg from '../assets/images/klang_street_ride_hero_1797403670261.jpg';
 
-const HERO_IMAGE_PATH = '/src/assets/images/klang_street_ride_hero_1797403670261.jpg';
+const HERO_IMAGE_PATH = heroCoverImg;
 
 interface TitleScreenProps {
   bestScore: number;
